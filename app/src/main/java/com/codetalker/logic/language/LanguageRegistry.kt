@@ -96,6 +96,11 @@ class LanguageRegistry @Inject constructor(
             id = "high_valyrian",
             displayName = "High Valyrian",
             assetPath = "languages/high_valyrian_en.json"
+        ),
+        Language.VocabularyLanguage(
+            id = "dovahzul",
+            displayName = "Dovahzul (Dragon)",
+            assetPath = "languages/dovahzul_en.json"
         )
     )
 

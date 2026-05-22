@@ -60,7 +60,7 @@ Languages are registered in `LanguageRegistry` and fall into four tiers:
 |------|------|---------|
 | 0 | Plain Text | English (pivot language) |
 | 1 | Character encoding | Morse, Braille, NATO, Caesar, Replacement |
-| 2 | Vocabulary | Thieves' Cant, Klingon (dictionary-backed) |
+| 2 | Vocabulary | Thieves' Cant, Klingon, Sindarin, Dothraki, High Valyrian (dictionary-backed) |
 | 3 | Cipher | Enigma |
 
 Cross-language translation (e.g. Klingon → Thieves' Cant) pivots through English automatically.
@@ -77,6 +77,16 @@ Dictionary JSON format:
   "entries": { "english_word": "translated_word" }
 }
 ```
+
+### Included dictionaries
+
+| File | Language | Entries | Source |
+|------|----------|---------|--------|
+| `thieves_cant.json` | Thieves' Cant | ~120 | Historical + D&D vocabulary |
+| `klingon_en.json` | Klingon | 1,306 | warkruid/anki-klingon (GPL-3.0, KLI) |
+| `sindarin_en.json` | Sindarin | 1,293 | Omikhleia/sindict (CC BY-NC-SA 2.0) |
+| `dothraki_en.json` | Dothraki | ~130 | Curated from Peterson/dothraki.org |
+| `high_valyrian_en.json` | High Valyrian | ~100 | Curated from Peterson/Duolingo |
 
 ### Translation pipeline
 

@@ -81,6 +81,21 @@ class LanguageRegistry @Inject constructor(
             id = "klingon",
             displayName = "Klingon",
             assetPath = "languages/klingon_en.json"
+        ),
+        Language.VocabularyLanguage(
+            id = "sindarin",
+            displayName = "Sindarin (Elvish)",
+            assetPath = "languages/sindarin_en.json"
+        ),
+        Language.VocabularyLanguage(
+            id = "dothraki",
+            displayName = "Dothraki",
+            assetPath = "languages/dothraki_en.json"
+        ),
+        Language.VocabularyLanguage(
+            id = "high_valyrian",
+            displayName = "High Valyrian",
+            assetPath = "languages/high_valyrian_en.json"
         )
     )
 

@@ -52,8 +52,43 @@ ANDROID_HOME=~/Android/Sdk \
 - Gradle 9.x is incompatible with AGP 8.2.2 — always use Gradle 8.8
 - System JDK is Java 25; use `java-21-openjdk` for Kotlin 1.9.22 compatibility
 
-## In-progress / TODO
+## Language System
 
-- Wire `EnigmaMachine` into `MainViewModel` and `MainScreen`
-- Implement CAESAR and REPLACEMENT ciphers (stubs exist in `CommunicationHeader.CipherType`)
-- Connect `MorseLightAnalyzer` and `MorseAudioProcessor` to the UI for live signal decoding
+Languages are registered in `LanguageRegistry` and fall into four tiers:
+
+| Tier | Type | Examples |
+|------|------|---------|
+| 0 | Plain Text | English (pivot language) |
+| 1 | Character encoding | Morse, Braille, NATO, Caesar, Replacement |
+| 2 | Vocabulary | Thieves' Cant, Klingon (dictionary-backed) |
+| 3 | Cipher | Enigma |
+
+Cross-language translation (e.g. Klingon → Thieves' Cant) pivots through English automatically.
+
+### Adding a new language
+
+1. For character-level: add a codec class in `logic/character/`, register a `CharacterLanguage` entry in `LanguageRegistry`
+2. For vocabulary: add a JSON file to `app/src/main/assets/languages/` and register a `VocabularyLanguage` entry
+
+Dictionary JSON format:
+```json
+{
+  "meta": { "name": "My Language", "tier": 2, "direction": "both" },
+  "entries": { "english_word": "translated_word" }
+}
+```
+
+### Translation pipeline
+
+`TranslationEngine` → dictionary lookup → `Translator` (gap-fill for misses)
+
+The `Translator` interface is the LLM seam:
+- **Now**: `OfflineTranslator` — returns `[word]` stubs for unknowns
+- **Phase C**: `ClaudeTranslator` — Claude Haiku API fills gaps and reconstructs grammar
+- **Phase D**: `LocalLlmTranslator` — on-device model, no API changes needed
+
+## Roadmap
+
+- **Phase C**: Claude Haiku API integration — gap-filling + grammar reconstruction
+- **Phase D**: Local LLM (MediaPipe Gemma 2B) to replace API call
+- **Deferred**: Live detection — camera Morse flash (`MorseLightAnalyzer`) + audio tone (`MorseAudioProcessor`)

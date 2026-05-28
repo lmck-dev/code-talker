@@ -1,0 +1,3 @@
+[submodule "app/src/main/assets/languages"]
+	path = app/src/main/assets/languages
+	url = https://github.com/lmck-dev/language-store
